@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router-dom";
 import type { PokemonDetail, PokemonList } from "../../types/pokemon.types";
 import { extractSingleId, getSpriteUrl } from "../../utils/helper";
 import PokemonTypeBadgeSmall from "./PokemonTypeBadgeSmall";
@@ -8,11 +9,13 @@ interface PokemonCardProps {
 }
 
 export default function PokemonCard({ pokemonList, pokemonDetail }: PokemonCardProps) {
+	const navigate = useNavigate();
 	const id = pokemonDetail?.id ? String(pokemonDetail.id) : extractSingleId(pokemonList.url);
 	const sprite = id ? getSpriteUrl(id) : null;
 	return (
 		<div
 			key={pokemonList.name}
+			onClick={() => navigate(`/pokemon/${id}`)}
 			className="relative p-4 capitalize transition-all duration-300 bg-white border border-gray-100 shadow-sm rounded-xl hover:shadow-lg hover:border-indigo-100"
 		>
 			{sprite && (
