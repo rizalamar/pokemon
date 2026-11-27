@@ -19,6 +19,21 @@ export interface PokemonTypes {
 	};
 }
 
+export interface PokemonStat {
+	base_stat: number;
+	stat: {
+		name: string;
+	};
+}
+
+export interface PokemonAbility {
+	ability: {
+		name: string;
+	};
+	is_hidden: boolean;
+	slot: number;
+}
+
 export interface PokemonDetail {
 	id: number;
 	name: string;
@@ -26,6 +41,12 @@ export interface PokemonDetail {
 	weight: number;
 	sprites: PokemonSprites;
 	types: PokemonTypes[];
+	stats: PokemonStat[];
+	abilities: PokemonAbility[];
+	species: {
+		name: string;
+		url: string;
+	};
 }
 
 export interface DataResponse {
