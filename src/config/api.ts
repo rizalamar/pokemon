@@ -10,7 +10,6 @@ export const api = axios.create({
 
 api.interceptors.response.use(
 	(response) => {
-		console.log("Raw Response: ", response);
 		return response;
 	},
 	(error) => {
