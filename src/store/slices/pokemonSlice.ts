@@ -67,7 +67,6 @@ const pokemonSlice = createSlice({
 				state.error = action.payload as string;
 			})
 			.addCase(fetchPokemonDetail.pending, (state) => {
-				console.log("SLICE: fetchPokemonDetail.pending triggered.");
 				state.loading = true;
 				state.error = null;
 			})
