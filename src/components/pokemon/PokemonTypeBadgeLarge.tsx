@@ -10,7 +10,7 @@ export default function PokemonTypeBadgeLarge({ type }: PokemonTypeBadgeLargePro
 
 	return (
 		<div
-			className="flex items-center gap-2 px-5 py-2 text-xs font-semibold transition-transform rounded-full shadow-sm hover:scale-105"
+			className="flex items-center gap-2 px-3 py-1.5 text-xs font-semibold transition-transform rounded-lg shadow-sm hover:scale-105"
 			style={{ background: style.bg }}
 		>
 			<Icon size={20} className="text-white" />
