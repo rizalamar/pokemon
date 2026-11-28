@@ -37,6 +37,7 @@ export interface PokemonAbility {
 export interface PokemonDetail {
 	id: number;
 	name: string;
+	"base_experience": number;
 	height: number;
 	weight: number;
 	sprites: PokemonSprites;
