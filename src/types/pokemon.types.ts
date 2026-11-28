@@ -1,3 +1,8 @@
+export interface NamedAPIResource {
+	name: string;
+	url: string;
+}
+
 export interface PokemonList {
 	name: string;
 	url: string;
@@ -13,23 +18,16 @@ export interface PokemonSprites {
 
 export interface PokemonTypes {
 	slot: number;
-	type: {
-		name: string;
-		url: string;
-	};
+	type: NamedAPIResource;
 }
 
 export interface PokemonStat {
 	base_stat: number;
-	stat: {
-		name: string;
-	};
+	stat: NamedAPIResource;
 }
 
 export interface PokemonAbility {
-	ability: {
-		name: string;
-	};
+	ability: NamedAPIResource;
 	is_hidden: boolean;
 	slot: number;
 }
@@ -55,10 +53,7 @@ export interface PokemonDetail {
 	types: PokemonTypes[];
 	stats: PokemonStat[];
 	abilities: PokemonAbility[];
-	species: {
-		name: string;
-		url: string;
-	};
+	species: NamedAPIResource;
 }
 
 export interface DataResponse {
