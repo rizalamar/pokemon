@@ -1,6 +1,6 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { api } from "../config/api";
-import type { DataResponse, PokemonDetail } from "../types/pokemon.types";
+import type { DataResponse, PokemonDetail, PokemonSpecies } from "../types/pokemon.types";
+import { logServiceError } from "../utils/helper";
 
 export const pokemonService = {
 	getAllPokemonList: async (limit: number, offset: number): Promise<DataResponse> => {
@@ -16,9 +16,17 @@ export const pokemonService = {
 		try {
 			const response = await api.get<PokemonDetail>(`pokemon/${id}`);
 			return response.data;
-		} catch (error: any) {
-			console.error(`SERVICE: Error caught for ID ${id}. Error:`, error.response?.data || error.message);
-			console.error("SERVICE: Error object details:", error); // Log seluruh objek error
+		} catch (error: unknown) {
+			logServiceError(`Detail ID ${id}: `, error);
+			throw error;
+		}
+	},
+	getPokemonSpecies: async (id: string): Promise<PokemonSpecies> => {
+		try {
+			const response = await api.get<PokemonSpecies>(`pokemon-species/${id}`);
+			return response.data;
+		} catch (error: unknown) {
+			logServiceError(`Species ID ${id}: `, error);
 			throw error;
 		}
 	},

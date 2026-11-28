@@ -1,3 +1,4 @@
+import axios from "axios";
 import { TYPE_STYLES } from "../constants/pokemonTypes";
 import type { PokemonTypes } from "../types/pokemon.types";
 
@@ -24,4 +25,17 @@ export const getBgByPokemon = (types: PokemonTypes[]) => {
 		return `linear-gradient(135deg, ${firstColor}${SOFT_ALPHA}, transparent)`;
 	}
 	return `${TYPE_STYLES["normal"].bg}${SOFT_ALPHA}`;
+};
+
+export const logServiceError = (context: string, error: unknown) => {
+	if (axios.isAxiosError(error)) {
+		console.error(`SERVICE:[${context}]:`, error.response?.data || error.message);
+		return;
+	}
+
+	if (error instanceof Error) {
+		console.error(`SERVICE:[${context}]:`, error.message);
+	}
+
+	console.error(`SERVICE [${context}]: Unknown error`, error);
 };
