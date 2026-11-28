@@ -34,10 +34,21 @@ export interface PokemonAbility {
 	slot: number;
 }
 
+export interface PokemonSpecies {
+	base_happiness: number;
+	capture_rate: number;
+	color: { name: string };
+	genera: {
+		genus: string;
+		language: { name: string };
+	}[];
+	flavor_text_entries: { flavor_text: string; language: { name: string } }[];
+}
+
 export interface PokemonDetail {
 	id: number;
 	name: string;
-	"base_experience": number;
+	base_experience: number;
 	height: number;
 	weight: number;
 	sprites: PokemonSprites;
