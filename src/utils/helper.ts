@@ -17,16 +17,11 @@ export const getSpriteUrl = (id: string): string | null => {
 };
 
 export const getBgByPokemon = (types: PokemonTypes[]) => {
-	const SOFT_ALPHA = 26;
+	const SOFT_ALPHA = 40;
 	const pokemonTypes = types.map((t) => t.type.name);
-	if (pokemonTypes.length > 1) {
-		const backgrounds = pokemonTypes.map((type) => {
-			return TYPE_STYLES[type]?.bg ?? TYPE_STYLES["normal"].bg;
-		});
-		return `linear-gradient(135deg, ${backgrounds[0]}${SOFT_ALPHA}, ${backgrounds[1]}${SOFT_ALPHA})`;
-	} else if (pokemonTypes.length === 1) {
+	if (pokemonTypes.length >= 1) {
 		const firstColor = TYPE_STYLES[pokemonTypes[0]].bg || TYPE_STYLES["normal"].bg;
-		return `${firstColor}${SOFT_ALPHA}`;
+		return `linear-gradient(135deg, ${firstColor}${SOFT_ALPHA}, transparent)`;
 	}
-	return `${TYPE_STYLES["normal"].bg}${SOFT_ALPHA - 12}`;
+	return `${TYPE_STYLES["normal"].bg}${SOFT_ALPHA}`;
 };
