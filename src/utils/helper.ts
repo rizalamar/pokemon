@@ -1,6 +1,7 @@
 import axios from "axios";
 import { TYPE_STYLES } from "../constants/pokemonTypes";
 import type { PokemonTypes } from "../types/pokemon.types";
+import type { ApiErrorPayload } from "../types/error.types";
 
 export const extractSingleId = (url: string): string | null => {
 	const parts = url.split("/").filter(Boolean);
@@ -38,4 +39,28 @@ export const logServiceError = (context: string, error: unknown) => {
 	}
 
 	console.error(`SERVICE [${context}]: Unknown error`, error);
+};
+
+export const extractApiError = (
+	error: unknown,
+	fallbackMessage = "An error occored while loading data"
+): ApiErrorPayload => {
+	if (axios.isAxiosError(error)) {
+		const data = error.response?.data || error.message || fallbackMessage;
+		return {
+			message: data?.message,
+			status: error.response?.status,
+			code: data?.code,
+		};
+	}
+
+	if (error instanceof Error) {
+		return {
+			message: error.message || fallbackMessage,
+		};
+	}
+
+	return {
+		message: fallbackMessage,
+	};
 };
