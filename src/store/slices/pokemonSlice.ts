@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import type { DataResponse, PokemonDetail } from "../../types/pokemon.types";
+import type { DataResponse, PokemonDetail, PokemonSpecies } from "../../types/pokemon.types";
 import { pokemonService } from "../../service/pokemon";
+import { extractApiError } from "../../utils/helper";
 
 interface FetchParams {
 	limit: number;
@@ -10,6 +11,7 @@ interface FetchParams {
 interface PokemonState {
 	pokemonList: DataResponse | null;
 	detailsById: Record<string, PokemonDetail>;
+	speciesById: Record<string, PokemonSpecies>;
 	loading: boolean;
 	error: string | null;
 }
@@ -17,6 +19,7 @@ interface PokemonState {
 const initialState: PokemonState = {
 	pokemonList: null,
 	detailsById: {},
+	speciesById: {},
 	loading: false,
 	error: null,
 };
@@ -28,8 +31,8 @@ export const fetchPokemons = createAsyncThunk(
 			const response = await pokemonService.getAllPokemonList(limit, offset);
 			return response;
 		} catch (error) {
-			console.error(error);
-			return rejectWithValue("An unknown error occured");
+			const apiError = extractApiError(error, "Failed to fetch pokemons");
+			return rejectWithValue(apiError);
 		}
 	}
 );
@@ -37,11 +40,17 @@ export const fetchPokemonDetail = createAsyncThunk(
 	"pokemon/getPokemonDetail",
 	async (ids: string[], { rejectWithValue }) => {
 		try {
-			const response = await Promise.all(ids.map((id) => pokemonService.getPokemonDetail(id)));
-			return response;
+			const pokemonDetails = await Promise.all(ids.map((id) => pokemonService.getPokemonDetail(id)));
+			const pokemonSpecies = await Promise.all(
+				pokemonDetails.map((detail) => pokemonService.getPokemonSpecies(String(detail.id)))
+			);
+			return {
+				pokemonDetails,
+				pokemonSpecies,
+			};
 		} catch (error) {
-			console.log("🚀 ~ erro reduxr:", error);
-			return rejectWithValue("Failed to get pokemon detail");
+			const apiError = extractApiError(error, "Failed to get pokemon detail");
+			return rejectWithValue(apiError);
 		}
 	}
 );
@@ -72,8 +81,9 @@ const pokemonSlice = createSlice({
 			})
 			.addCase(fetchPokemonDetail.fulfilled, (state, action) => {
 				state.loading = false;
-				action.payload.forEach((detail) => {
+				action.payload.pokemonDetails.forEach((detail, index) => {
 					state.detailsById[String(detail.id)] = detail;
+					state.speciesById[String(detail.id)] = action.payload.pokemonSpecies[index];
 				});
 				state.error = null;
 			})
