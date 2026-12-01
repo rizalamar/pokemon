@@ -6,10 +6,11 @@ import { useParams } from "react-router-dom";
 export const usePokemonDetail = () => {
 	const { id } = useParams<{ id: string }>();
 	const dispatch = useAppDispatch();
-	const { detailsById, speciesById, loading, error } = useAppSelector((state) => state.pokemon);
+	const { detailsById, speciesById, evolutionById, loading, error } = useAppSelector((state) => state.pokemon);
 
-	const detail = id ? detailsById[id] : undefined;
-	const species = id ? speciesById[id] : undefined;
+	const detail = id ? detailsById[id] : null;
+	const species = id ? speciesById[id] : null;
+	const evolutions = id ? evolutionById[id] : null;
 
 	useEffect(() => {
 		if (id && !detailsById[id]) dispatch(fetchPokemonDetail([id]));
@@ -19,6 +20,7 @@ export const usePokemonDetail = () => {
 		id,
 		detail,
 		species,
+		evolutions,
 		loading,
 		error,
 	};
