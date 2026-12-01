@@ -74,13 +74,10 @@ export const flattenEvolution = (chain: ChainLink) => {
 
 	if (chain.evolves_to.length > 0) {
 		for (const evolution of chain.evolves_to) {
-			console.log("🚀 ~ flattenEvolution ~ evolution:", evolution);
 			const nextResults = flattenEvolution(evolution);
-			console.log("🚀 ~ flattenEvolution ~ nextResults:", nextResults);
 			results = [...results, ...nextResults];
 		}
 	}
 
-	console.log("🚀 ~ flattenEvolution ~ results:", results);
 	return results;
 };
