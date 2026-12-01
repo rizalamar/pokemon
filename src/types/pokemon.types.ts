@@ -32,6 +32,15 @@ export interface PokemonAbility {
 	slot: number;
 }
 
+export interface EvolutionChain {
+	chain: ChainLink;
+}
+
+export interface ChainLink {
+	species: NamedAPIResource;
+	evolves_to: ChainLink[];
+}
+
 export interface PokemonSpecies {
 	base_happiness: number;
 	capture_rate: number;
@@ -41,6 +50,7 @@ export interface PokemonSpecies {
 		language: { name: string };
 	}[];
 	flavor_text_entries: { flavor_text: string; language: { name: string } }[];
+	evolution_chain: { url: string };
 }
 
 export interface PokemonDetail {
