@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import type { DataResponse, PokemonDetail, PokemonSpecies } from "../../types/pokemon.types";
+import type { DataResponse, EvolutionChain, PokemonDetail, PokemonSpecies } from "../../types/pokemon.types";
 import { pokemonService } from "../../service/pokemon";
 import { extractApiError } from "../../utils/helper";
 
@@ -12,6 +12,7 @@ interface PokemonState {
 	pokemonList: DataResponse | null;
 	detailsById: Record<string, PokemonDetail>;
 	speciesById: Record<string, PokemonSpecies>;
+	evolutionById: Record<string, EvolutionChain>;
 	loading: boolean;
 	error: string | null;
 }
@@ -20,6 +21,7 @@ const initialState: PokemonState = {
 	pokemonList: null,
 	detailsById: {},
 	speciesById: {},
+	evolutionById: {},
 	loading: false,
 	error: null,
 };
@@ -44,9 +46,14 @@ export const fetchPokemonDetail = createAsyncThunk(
 			const pokemonSpecies = await Promise.all(
 				pokemonDetails.map((detail) => pokemonService.getPokemonSpecies(String(detail.id)))
 			);
+			const pokemonEvolutions = await Promise.all(
+				pokemonSpecies.map((species) => pokemonService.getPokemonEvolutionChain(species.evolution_chain.url))
+			);
+
 			return {
 				pokemonDetails,
 				pokemonSpecies,
+				pokemonEvolutions,
 			};
 		} catch (error) {
 			const apiError = extractApiError(error, "Failed to get pokemon detail");
@@ -84,6 +91,7 @@ const pokemonSlice = createSlice({
 				action.payload.pokemonDetails.forEach((detail, index) => {
 					state.detailsById[String(detail.id)] = detail;
 					state.speciesById[String(detail.id)] = action.payload.pokemonSpecies[index];
+					state.evolutionById[String(detail.id)] = action.payload.pokemonEvolutions[index];
 				});
 				state.error = null;
 			})
