@@ -9,7 +9,7 @@ import DetailSectionHeader from "../components/pokemon/detail/DetailSectionHeade
 
 export default function PokemonDetail() {
 	const navigate = useNavigate();
-	const { id, detail, species, evolutions, flavorTextEnglish, loading, error } = usePokemonDetail();
+	const { id, detail, species, evolutions, flavorTextEnglish, ability, loading, error } = usePokemonDetail();
 
 	const primaryType = detail?.types[0]?.type.name.toLowerCase() || "normal";
 	const themeColor = TYPE_STYLES[primaryType]?.bg || "#A8A77A";
@@ -125,19 +125,38 @@ export default function PokemonDetail() {
 				<div className="mt-10">
 					<DetailSectionHeader icon={Sparkles} title={"Abilities"} />
 					<div className="flex flex-wrap gap-3">
-						{detail?.abilities.map((a) => (
-							<div
-								key={a.ability.name}
-								className={`px-4 py-2 rounded-full text-sm font-semibold border ${
-									a.is_hidden
-										? "bg-purple-50 border-purple-200 text-purple-700"
-										: "bg-gray-100 border-gray-200 text-gray-700"
-								}`}
-							>
-								{a.ability.name.replace("-", " ")}{" "}
-								{a.is_hidden && <span className="ml-2 text-xs italic opacity-70">(Hidden)</span>}
-							</div>
-						))}
+						{detail?.abilities.map((a) => {
+							const abilityDetail = ability ? ability[a.ability.url] : null;
+							const description =
+								abilityDetail?.effect_entries.find((entry) => entry.language.name === "en")?.effect ||
+								"No description available";
+
+							return (
+								<div
+									key={a.ability.name}
+									className={`px-4 py-2 rounded-lg border flex flex-col cursor-help group ${
+										a.is_hidden
+											? "bg-purple-50 border-purple-200 text-purple-700"
+											: "bg-green-100 border-green-200 text-green-700"
+									} hover:shadow-md transition-all duration-300`}
+								>
+									<div className="text-base font-semibold">
+										<span className="capitalize">{a.ability.name.replace("-", " ")}</span>
+										{a.is_hidden && (
+											<span className="ml-2 text-xs italic opacity-70">(Hidden)</span>
+										)}
+									</div>
+
+									<div
+										className={`mt-1 text-xs font-medium ${
+											a.is_hidden ? "text-purple-700" : "text-green-700"
+										}`}
+									>
+										<p>{description}</p>
+									</div>
+								</div>
+							);
+						})}
 					</div>
 				</div>
 
