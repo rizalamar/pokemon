@@ -1,6 +1,6 @@
 import axios from "axios";
 import { TYPE_STYLES } from "../constants/pokemonTypes";
-import type { ChainLink, PokemonTypes } from "../types/pokemon.types";
+import type { ChainLink, EvolutionNode, PokemonTypes } from "../types/pokemon.types";
 import type { ApiErrorPayload } from "../types/error.types";
 
 export const extractSingleId = (url: string): string | null => {
@@ -65,19 +65,14 @@ export const extractApiError = (
 	};
 };
 
-export const flattenEvolution = (chain: ChainLink) => {
-	let results: { id: string; name: string }[] = [];
-	const id = extractSingleId(chain.species.url);
-	if (id) {
-		results.push({ id, name: chain.species.name });
-	}
+export const transformEvolutionChain = (chain: ChainLink): EvolutionNode => {
+	const id = extractSingleId(chain.species.url) || "";
 
-	if (chain.evolves_to.length > 0) {
-		for (const evolution of chain.evolves_to) {
-			const nextResults = flattenEvolution(evolution);
-			results = [...results, ...nextResults];
-		}
-	}
+	const evolved = chain.evolves_to.map((child) => transformEvolutionChain(child));
 
-	return results;
+	return {
+		id,
+		name: chain.species.name,
+		evolves_to: evolved,
+	};
 };
