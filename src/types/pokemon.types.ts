@@ -32,6 +32,15 @@ export interface PokemonAbility {
 	slot: number;
 }
 
+export interface AbilityDetail {
+	name: string;
+	effect_entries: {
+		effect: string;
+		language: { name: string };
+		short_effect: string;
+	}[];
+}
+
 export interface EvolutionChain {
 	chain: ChainLink;
 }
