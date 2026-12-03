@@ -1,6 +1,12 @@
 import axios from "axios";
 import { api } from "../config/api";
-import type { DataResponse, EvolutionChain, PokemonDetail, PokemonSpecies } from "../types/pokemon.types";
+import type {
+	AbilityDetail,
+	DataResponse,
+	EvolutionChain,
+	PokemonDetail,
+	PokemonSpecies,
+} from "../types/pokemon.types";
 import { logServiceError } from "../utils/helper";
 
 export const pokemonService = {
@@ -37,6 +43,16 @@ export const pokemonService = {
 			return response.data;
 		} catch (error: unknown) {
 			logServiceError(`Evolution Chain error `, error);
+			throw error;
+		}
+	},
+	getAbilityDetail: async (url: string): Promise<AbilityDetail> => {
+		try {
+			const response = await axios.get<AbilityDetail>(url);
+			console.log("🚀 ~ response:", response.data);
+			return response.data;
+		} catch (error: unknown) {
+			logServiceError(`Ability Error: `, error);
 			throw error;
 		}
 	},
