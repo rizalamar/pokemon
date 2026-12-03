@@ -12,6 +12,10 @@ export const usePokemonDetail = () => {
 	const species = id ? speciesById[id] : null;
 	const evolutions = id ? evolutionById[id] : null;
 
+	const flavorTextEnglish = species?.flavor_text_entries
+		.find((entry) => entry.language.name === "en")
+		?.flavor_text.replace(/\f/g, " ");
+
 	useEffect(() => {
 		if (id && !detailsById[id]) dispatch(fetchPokemonDetail([id]));
 	}, [dispatch, id, detailsById]);
@@ -21,6 +25,7 @@ export const usePokemonDetail = () => {
 		detail,
 		species,
 		evolutions,
+		flavorTextEnglish,
 		loading,
 		error,
 	};
