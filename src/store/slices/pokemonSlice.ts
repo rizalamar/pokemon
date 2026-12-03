@@ -1,5 +1,11 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import type { DataResponse, EvolutionChain, PokemonDetail, PokemonSpecies } from "../../types/pokemon.types";
+import type {
+	AbilityDetail,
+	DataResponse,
+	EvolutionChain,
+	PokemonDetail,
+	PokemonSpecies,
+} from "../../types/pokemon.types";
 import { pokemonService } from "../../service/pokemon";
 import { extractApiError } from "../../utils/helper";
 
@@ -13,6 +19,7 @@ interface PokemonState {
 	detailsById: Record<string, PokemonDetail>;
 	speciesById: Record<string, PokemonSpecies>;
 	evolutionById: Record<string, EvolutionChain>;
+	abilityById: Record<string, AbilityDetail>;
 	loading: boolean;
 	error: string | null;
 }
@@ -22,6 +29,7 @@ const initialState: PokemonState = {
 	detailsById: {},
 	speciesById: {},
 	evolutionById: {},
+	abilityById: {},
 	loading: false,
 	error: null,
 };
@@ -49,11 +57,17 @@ export const fetchPokemonDetail = createAsyncThunk(
 			const pokemonEvolutions = await Promise.all(
 				pokemonSpecies.map((species) => pokemonService.getPokemonEvolutionChain(species.evolution_chain.url))
 			);
+			const allAbilityUrls = Array.from(
+				new Set(pokemonDetails.flatMap((d) => d.abilities.map((a) => a.ability.url)))
+			);
+			const abilityDetails = await Promise.all(allAbilityUrls.map((url) => pokemonService.getAbilityDetail(url)));
 
 			return {
 				pokemonDetails,
 				pokemonSpecies,
 				pokemonEvolutions,
+				abilityUrls: allAbilityUrls,
+				abilityDetails: abilityDetails,
 			};
 		} catch (error) {
 			const apiError = extractApiError(error, "Failed to get pokemon detail");
@@ -92,6 +106,9 @@ const pokemonSlice = createSlice({
 					state.detailsById[String(detail.id)] = detail;
 					state.speciesById[String(detail.id)] = action.payload.pokemonSpecies[index];
 					state.evolutionById[String(detail.id)] = action.payload.pokemonEvolutions[index];
+				});
+				action.payload.abilityUrls.forEach((url, index) => {
+					state.abilityById[url] = action.payload.abilityDetails[index];
 				});
 				state.error = null;
 			})
