@@ -53,6 +53,12 @@ export interface PokemonSpecies {
 	evolution_chain: { url: string };
 }
 
+export interface EvolutionNode {
+	id: string;
+	name: string;
+	evolves_to: EvolutionNode[];
+}
+
 export interface PokemonDetail {
 	id: number;
 	name: string;
