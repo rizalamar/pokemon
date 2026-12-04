@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { usePokemonDetail } from "../hooks/usePokemonDetail";
 import { BarChart3, ChevronLeft, CircleFadingArrowUp, Sparkles } from "lucide-react";
-import { TYPE_STYLES } from "../constants/pokemon";
+import { HABITAT_META, TYPE_STYLES } from "../constants/pokemon";
 import { getBgByPokemon, transformEvolutionChain } from "../utils/helper";
 import PokemonTypeBadgeLarge from "../components/pokemon/PokemonTypeBadgeLarge";
 import EvolutionBranch from "../components/pokemon/detail/EvolutionBranch";
@@ -13,6 +13,10 @@ export default function PokemonDetail() {
 
 	const primaryType = detail?.types[0]?.type.name.toLowerCase() || "normal";
 	const themeColor = TYPE_STYLES[primaryType]?.bg || "#A8A77A";
+
+	const habitatKey = species?.habitat.name;
+	const habitatInfo = habitatKey ? HABITAT_META[habitatKey] : null;
+	const HabitatIcon = habitatInfo?.icon;
 
 	if (loading) return <div>Loading...</div>;
 	if (!id) return <div>{error}</div>;
@@ -55,13 +59,15 @@ export default function PokemonDetail() {
 					<div className="w-1/2 p-4 space-y-4">
 						<h1 className="font-extrabold text-center text-gray-800 capitalize text-7xl">{detail?.name}</h1>
 
-						<div className="flex items-center justify-center gap-4 text-xs font-semibold text-gray-500">
+						<div className="flex items-center justify-center gap-4 text-[10px] font-semibold text-gray-700">
 							<div className="px-2 py-1.5 bg-gray-200 rounded-lg">
-								<span>ID:#{String(detail?.id).padStart(3, "0")}</span>
+								<span>ID:#{String(detail?.id)}</span>
 							</div>
 
 							<div className="px-2 py-1.5 bg-gray-200 rounded-lg">
-								<span>{species?.genera.find((g) => g.language.name === "en")?.genus}</span>
+								<span className="whitespace-nowrap">
+									{species?.genera.find((g) => g.language.name === "en")?.genus}
+								</span>
 							</div>
 							<div className="flex items-center gap-2 px-2 py-1.5 bg-gray-200 rounded-lg">
 								<span
@@ -70,7 +76,8 @@ export default function PokemonDetail() {
 								></span>
 								<span className="capitalize">{species?.color.name}</span>
 							</div>
-							<div className="px-2 py-1.5 bg-gray-200 rounded-lg">
+							<div className="px-2 py-1.5 bg-gray-200 rounded-lg flex items-center justify-center gap-1.5">
+								{HabitatIcon && <HabitatIcon size={13} className="text-gray-600 shrink-0" />}
 								<span className="capitalize">{species?.habitat.name}</span>
 							</div>
 						</div>
