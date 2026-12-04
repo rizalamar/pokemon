@@ -1,5 +1,5 @@
 import axios from "axios";
-import { TYPE_STYLES } from "../constants/pokemonTypes";
+import { TYPE_STYLES } from "../constants/pokemon";
 import type { ChainLink, EvolutionNode, PokemonTypes } from "../types/pokemon.types";
 import type { ApiErrorPayload } from "../types/error.types";
 

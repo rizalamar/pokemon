@@ -1,4 +1,4 @@
-import { TYPE_STYLES } from "../../constants/pokemonTypes";
+import { TYPE_STYLES } from "../../constants/pokemon";
 
 interface PokemonTypeBadgeLargeProps {
 	type: string;
