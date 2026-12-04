@@ -54,6 +54,7 @@ export interface PokemonSpecies {
 	base_happiness: number;
 	capture_rate: number;
 	color: { name: string };
+	habitat: NamedAPIResource;
 	genera: {
 		genus: string;
 		language: { name: string };
