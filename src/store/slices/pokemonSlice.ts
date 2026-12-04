@@ -46,6 +46,22 @@ export const fetchPokemons = createAsyncThunk(
 		}
 	}
 );
+
+export const fetchPokemonBasicDetails = createAsyncThunk(
+	"pokemon/getPokemonBasicDetails",
+	async (ids: string[], { rejectWithValue }) => {
+		try {
+			const pokemonDetails = await Promise.all(ids.map((id) => pokemonService.getPokemonDetail(id)));
+			return {
+				pokemonDetails,
+			};
+		} catch (error) {
+			const apiError = extractApiError(error, "Failed to get pokemon basic details");
+			return rejectWithValue(apiError);
+		}
+	}
+);
+
 export const fetchPokemonDetail = createAsyncThunk(
 	"pokemon/getPokemonDetail",
 	async (ids: string[], { rejectWithValue }) => {
@@ -116,6 +132,13 @@ const pokemonSlice = createSlice({
 				state.loading = false;
 				state.detailsById = {};
 				state.error = action.payload as string;
+			})
+			.addCase(fetchPokemonBasicDetails.fulfilled, (state, action) => {
+				state.loading = false;
+				action.payload.pokemonDetails.forEach((detail) => {
+					state.detailsById[String(detail.id)] = detail;
+				});
+				state.error = null;
 			});
 	},
 });

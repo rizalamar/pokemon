@@ -1,7 +1,7 @@
 import { useSearchParams } from "react-router-dom";
 import { useAppDispatch, useAppSelector } from "../store/slices/hooks";
 import { useEffect } from "react";
-import { fetchPokemonDetail, fetchPokemons } from "../store/slices/pokemonSlice";
+import { fetchPokemonBasicDetails, fetchPokemons } from "../store/slices/pokemonSlice";
 import { extractPokemonIds } from "../utils/helper";
 
 export const usePokemonList = () => {
@@ -49,7 +49,7 @@ export const usePokemonList = () => {
 		if (pokemonList?.results) {
 			const urls = pokemonList.results.map((p) => p.url);
 			const ids = extractPokemonIds(urls);
-			dispatch(fetchPokemonDetail(ids));
+			dispatch(fetchPokemonBasicDetails(ids));
 		}
 	}, [dispatch, pokemonList]);
 
