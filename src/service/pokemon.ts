@@ -49,7 +49,6 @@ export const pokemonService = {
 	getAbilityDetail: async (url: string): Promise<AbilityDetail> => {
 		try {
 			const response = await axios.get<AbilityDetail>(url);
-			console.log("🚀 ~ response:", response.data);
 			return response.data;
 		} catch (error: unknown) {
 			logServiceError(`Ability Error: `, error);
