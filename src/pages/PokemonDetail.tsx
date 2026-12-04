@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { usePokemonDetail } from "../hooks/usePokemonDetail";
 import { BarChart3, ChevronLeft, CircleFadingArrowUp, Sparkles } from "lucide-react";
-import { TYPE_STYLES } from "../constants/pokemonTypes";
+import { TYPE_STYLES } from "../constants/pokemon";
 import { getBgByPokemon, transformEvolutionChain } from "../utils/helper";
 import PokemonTypeBadgeLarge from "../components/pokemon/PokemonTypeBadgeLarge";
 import EvolutionBranch from "../components/pokemon/detail/EvolutionBranch";
@@ -69,6 +69,9 @@ export default function PokemonDetail() {
 									style={{ backgroundColor: species?.color.name }}
 								></span>
 								<span className="capitalize">{species?.color.name}</span>
+							</div>
+							<div className="px-2 py-1.5 bg-gray-200 rounded-lg">
+								<span className="capitalize">{species?.habitat.name}</span>
 							</div>
 						</div>
 
