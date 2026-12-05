@@ -6,7 +6,7 @@ import { extractPokemonIds } from "../utils/helper";
 
 export const usePokemonList = () => {
 	const dispatch = useAppDispatch();
-	const { pokemonList, detailsById, loading, error } = useAppSelector((state) => state.pokemon);
+	const { pokemonList, basicDetailsById, loading, error } = useAppSelector((state) => state.pokemon);
 
 	const [searchParams, setSearchParams] = useSearchParams();
 	const offset = Number(searchParams.get("offset")) || 0;
@@ -55,7 +55,7 @@ export const usePokemonList = () => {
 
 	return {
 		pokemonList,
-		detailsById,
+		basicDetailsById,
 		loading,
 		error,
 		limit,

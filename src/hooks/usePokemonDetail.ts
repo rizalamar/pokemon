@@ -20,8 +20,8 @@ export const usePokemonDetail = () => {
 		?.flavor_text.replace(/\f/g, " ");
 
 	useEffect(() => {
-		if (id && !detailsById[id]) dispatch(fetchPokemonDetail([id]));
-	}, [dispatch, id, detailsById]);
+		if (id && (!speciesById[id] || !evolutionById[id])) dispatch(fetchPokemonDetail([id]));
+	}, [dispatch, id, speciesById, evolutionById]);
 
 	return {
 		id,

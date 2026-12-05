@@ -16,6 +16,7 @@ interface FetchParams {
 
 interface PokemonState {
 	pokemonList: DataResponse | null;
+	basicDetailsById: Record<string, PokemonDetail>;
 	detailsById: Record<string, PokemonDetail>;
 	speciesById: Record<string, PokemonSpecies>;
 	evolutionById: Record<string, EvolutionChain>;
@@ -26,6 +27,7 @@ interface PokemonState {
 
 const initialState: PokemonState = {
 	pokemonList: null,
+	basicDetailsById: {},
 	detailsById: {},
 	speciesById: {},
 	evolutionById: {},
@@ -116,6 +118,22 @@ const pokemonSlice = createSlice({
 				state.loading = true;
 				state.error = null;
 			})
+			.addCase(fetchPokemonBasicDetails.pending, (state) => {
+				state.loading = true;
+				state.error = null;
+			})
+			.addCase(fetchPokemonBasicDetails.fulfilled, (state, action) => {
+				state.loading = false;
+				action.payload.pokemonDetails.forEach((detail) => {
+					state.basicDetailsById[String(detail.id)] = detail;
+				});
+				state.error = null;
+			})
+			.addCase(fetchPokemonBasicDetails.rejected, (state, action) => {
+				state.loading = false;
+				state.basicDetailsById = {};
+				state.error = action.payload as string;
+			})
 			.addCase(fetchPokemonDetail.fulfilled, (state, action) => {
 				state.loading = false;
 				action.payload.pokemonDetails.forEach((detail, index) => {
@@ -132,13 +150,6 @@ const pokemonSlice = createSlice({
 				state.loading = false;
 				state.detailsById = {};
 				state.error = action.payload as string;
-			})
-			.addCase(fetchPokemonBasicDetails.fulfilled, (state, action) => {
-				state.loading = false;
-				action.payload.pokemonDetails.forEach((detail) => {
-					state.detailsById[String(detail.id)] = detail;
-				});
-				state.error = null;
 			});
 	},
 });

@@ -5,7 +5,7 @@ import { usePokemonList } from "../../hooks/usePokemonList";
 import SkeletonLoading from "../ui/SkeletonLoading";
 
 export default function PokemonList() {
-	const { pokemonList, detailsById, loading, error, limit, offset, totalPages, currentPage, handlePageChange } =
+	const { pokemonList, basicDetailsById, loading, error, limit, offset, totalPages, currentPage, handlePageChange } =
 		usePokemonList();
 
 	// const forceLoading = true;
@@ -32,7 +32,7 @@ export default function PokemonList() {
 					? Array.from({ length: 25 }).map((_, i) => <SkeletonLoading key={i} />)
 					: pokemonList?.results.map((pokemon) => {
 							const id = extractSingleId(pokemon.url);
-							const detail = id ? detailsById[id] : null;
+							const detail = id ? basicDetailsById[id] : null;
 							return <PokemonCard key={pokemon.name} pokemonList={pokemon} pokemonDetail={detail} />;
 					  })}
 			</div>
